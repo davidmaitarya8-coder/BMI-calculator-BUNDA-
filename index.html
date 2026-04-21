@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BMI Calculator - Zahanati ya Bunda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;text-align:center;padding:20px;background:#f0f8ff}
+.calculator{background:white;padding:20px;border-radius:10px;box-shadow:0 0 10px #ccc;max-width:300px;margin:auto}
+input{width:80%;padding:10px;margin:10px;font-size:16px}
+button{background:#007cba;color:white;padding:12px;border:none;width:85%;font-size:16px;border-radius:5px}
+#result{margin-top:15px;font-weight:bold;font-size:18px}
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>BMI Calculator</h2>
+<h4>ZAHANATI YA BUNDA</h4>
+<input type="number" id="weight" placeholder="Uzito - KG">
+<input type="number" id="height" placeholder="Urefu - CM">
+<button onclick="calculateBMI()">PIMA BMI YAKO</button>
+<div id="result"></div>
+<p style="font-size:12px">Imetengenezwa na DVD Health Tech</p>
+</div>
+<script>
+function calculateBMI(){
+var w=document.getElementById('weight').value;
+var h=document.getElementById('height').value/100;
+if(w>0&&h>0){
+var bmi=(w/(h*h)).toFixed(1);
+var status='';
+if(bmi<18.5)status='Uzito mdogo - Ongeza lishe';
+else if(bmi<25)status='Sawa - Endelea hivyo';
+else if(bmi<30)status='Uzito mkubwa - Punguza';
+else status='Obese - Muone daktari';
+document.getElementById('result').innerHTML='BMI: '+bmi+'<br>'+status;
+}else{document.getElementById('result').innerHTML='Jaza uzito na urefu'}
+}
+</script>
+</body>
+</html>
